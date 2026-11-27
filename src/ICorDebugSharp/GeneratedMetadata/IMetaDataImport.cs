@@ -334,7 +334,7 @@ public unsafe partial interface IMetaDataImport
 	/// <para>Documentation adapted from <see href="https://learn.microsoft.com/dotnet/core/unmanaged-api/metadata/interfaces/imetadataimport-resolvetyperef-method">Microsoft Learn</see>.</para>
 	/// </remarks>
 	[PreserveSig]
-	int TryResolveTypeRef(mdTypeRef tr, ref Guid riid, out nint ppIScope, out mdTypeDef ptd);
+	int TryResolveTypeRef(mdTypeRef tr, ref Guid riid, [MarshalUsing(typeof(ComInterfaceMarshaller<object>))] out object? ppIScope, out mdTypeDef ptd);
 
 	/// <summary>
 	/// <para>Enumerates MemberDef tokens representing members of the specified type.</para>

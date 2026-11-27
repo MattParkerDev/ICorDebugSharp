@@ -41,6 +41,11 @@ internal sealed class ComInterfaceGenerator(ComInterfaceGeneratorConfiguration c
 		["IMetaDataAssemblyImport.GetExportedTypeProps.pdwExportedTypeFlags"] = "CorTypeAttr",
 		["IMetaDataAssemblyImport.GetManifestResourceProps.pdwResourceFlags"] = "CorManifestResourceFlags",
 	};
+	// IUnknown** outputs whose interface is chosen by a REFIID parameter; the headers carry no iid_is annotation
+	private static readonly HashSet<string> IidSelectedOutputs =
+	[
+		"IMetaDataImport.ResolveTypeRef.ppIScope",
+	];
 
 	private readonly ComInterfaceTypeMapper _typeMapper = new();
 
@@ -152,6 +157,9 @@ internal sealed class ComInterfaceGenerator(ComInterfaceGeneratorConfiguration c
 			var modifier = GetPointerType(parameter.Type) is null ? "" : "out ";
 			return $"{modifier}{parameterType} {EscapeIdentifier(parameter.Name)}";
 		}
+
+		if (IidSelectedOutputs.Contains($"{interfaceName}.{method.Name}.{parameter.Name}"))
+			return $"[MarshalUsing(typeof(ComInterfaceMarshaller<object>))] out object? {EscapeIdentifier(parameter.Name)}";
 
 		if (typedefName is not null && InputPointerTypedefs.Contains(typedefName))
 			return $"{_typeMapper.Map(parameter.Type)} {EscapeIdentifier(parameter.Name)}";

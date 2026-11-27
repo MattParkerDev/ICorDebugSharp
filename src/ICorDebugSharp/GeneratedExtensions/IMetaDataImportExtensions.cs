@@ -773,7 +773,7 @@ public static unsafe class MetaDataImportExtensions
 		}
 
 		/// <inheritdoc cref="IMetaDataImport.TryResolveTypeRef"/>
-		public (nint ppIScope, mdTypeDef ptd) ResolveTypeRef(mdTypeRef tr, ref Guid riid)
+		public (object? ppIScope, mdTypeDef ptd) ResolveTypeRef(mdTypeRef tr, ref Guid riid)
 		{
 			var hr = instance.TryResolveTypeRef(tr, ref riid, out var ppIScope, out var ptd);
 			Marshal.ThrowExceptionForHR(hr);
