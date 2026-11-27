@@ -16,6 +16,7 @@ namespace ICorDebugSharp;
 /// </remarks>
 [GeneratedComInterface]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<ICorDebugModule3>))]
 [Guid("86F012BF-FF15-4372-BD30-B6F11CAAE1DD")]
 public partial interface ICorDebugModule3
 {
@@ -41,5 +42,5 @@ public partial interface ICorDebugModule3
 	/// <para>Documentation adapted from <see href="https://learn.microsoft.com/dotnet/core/unmanaged-api/debugging/icordebug/icordebugmodule3-createreaderforinmemorysymbols-method">Microsoft Learn</see>.</para>
 	/// </remarks>
 	[PreserveSig]
-	int TryCreateReaderForInMemorySymbols(ref Guid riid, [MarshalUsing(typeof(UniqueComInterfaceMarshaller<object>))] out object? ppObj);
+	int TryCreateReaderForInMemorySymbols(ref Guid riid, [MarshalUsing(typeof(CachingComInterfaceMarshaller<object>))] out object? ppObj);
 }

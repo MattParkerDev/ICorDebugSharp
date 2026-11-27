@@ -73,8 +73,8 @@ internal static class CorGcReferenceMarshaller
 	{
 		return new Native
 		{
-			Domain = (nint)ComInterfaceMarshaller<ICorDebugAppDomain>.ConvertToUnmanaged(managed.Domain),
-			Location = (nint)ComInterfaceMarshaller<ICorDebugValue>.ConvertToUnmanaged(managed.Location),
+			Domain = (nint)CachingComInterfaceMarshaller<ICorDebugAppDomain>.ConvertToUnmanaged(managed.Domain),
+			Location = (nint)CachingComInterfaceMarshaller<ICorDebugValue>.ConvertToUnmanaged(managed.Location),
 			Type = managed.Type,
 			ExtraData = managed.ExtraData
 		};
@@ -84,8 +84,8 @@ internal static class CorGcReferenceMarshaller
 	{
 		return new COR_GC_REFERENCE
 		{
-			Domain = ComInterfaceMarshaller<ICorDebugAppDomain>.ConvertToManaged((void*)unmanaged.Domain),
-			Location = ComInterfaceMarshaller<ICorDebugValue>.ConvertToManaged((void*)unmanaged.Location) ?? throw new InvalidOperationException("Native COR_GC_REFERENCE.Location was null."),
+			Domain = CachingComInterfaceMarshaller<ICorDebugAppDomain>.ConvertToManaged((void*)unmanaged.Domain),
+			Location = CachingComInterfaceMarshaller<ICorDebugValue>.ConvertToManaged((void*)unmanaged.Location) ?? throw new InvalidOperationException("Native COR_GC_REFERENCE.Location was null."),
 			Type = unmanaged.Type,
 			ExtraData = unmanaged.ExtraData
 		};
@@ -93,7 +93,7 @@ internal static class CorGcReferenceMarshaller
 
 	public static unsafe void Free(in Native unmanaged)
 	{
-		ComInterfaceMarshaller<ICorDebugAppDomain>.Free((void*)unmanaged.Domain);
-		ComInterfaceMarshaller<ICorDebugValue>.Free((void*)unmanaged.Location);
+		CachingComInterfaceMarshaller<ICorDebugAppDomain>.Free((void*)unmanaged.Domain);
+		CachingComInterfaceMarshaller<ICorDebugValue>.Free((void*)unmanaged.Location);
 	}
 }

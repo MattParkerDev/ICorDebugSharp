@@ -27,6 +27,7 @@ namespace ICorDebugSharp;
 /// </remarks>
 [GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<IMetaDataImport>))]
 [Guid("7DAC8207-D3AE-4C75-9B67-92801A497D44")]
 public unsafe partial interface IMetaDataImport
 {
@@ -334,7 +335,7 @@ public unsafe partial interface IMetaDataImport
 	/// <para>Documentation adapted from <see href="https://learn.microsoft.com/dotnet/core/unmanaged-api/metadata/interfaces/imetadataimport-resolvetyperef-method">Microsoft Learn</see>.</para>
 	/// </remarks>
 	[PreserveSig]
-	int TryResolveTypeRef(mdTypeRef tr, ref Guid riid, [MarshalUsing(typeof(ComInterfaceMarshaller<object>))] out object? ppIScope, out mdTypeDef ptd);
+	int TryResolveTypeRef(mdTypeRef tr, ref Guid riid, [MarshalUsing(typeof(CachingComInterfaceMarshaller<object>))] out object? ppIScope, out mdTypeDef ptd);
 
 	/// <summary>
 	/// <para>Enumerates MemberDef tokens representing members of the specified type.</para>

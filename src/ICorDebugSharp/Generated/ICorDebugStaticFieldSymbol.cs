@@ -16,6 +16,7 @@ namespace ICorDebugSharp;
 /// </remarks>
 [GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<ICorDebugStaticFieldSymbol>))]
 [Guid("CBF9DA63-F68D-4BBB-A21C-15A45EAADF5B")]
 public partial interface ICorDebugStaticFieldSymbol
 {

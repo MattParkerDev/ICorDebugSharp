@@ -160,7 +160,7 @@ internal sealed class ComInterfaceGenerator(ComInterfaceGeneratorConfiguration c
 		}
 
 		if (IidSelectedOutputs.Contains($"{interfaceName}.{method.Name}.{parameter.Name}"))
-			return $"[MarshalUsing(typeof(ComInterfaceMarshaller<object>))] out object? {EscapeIdentifier(parameter.Name)}";
+			return $"[MarshalUsing(typeof(CachingComInterfaceMarshaller<object>))] out object? {EscapeIdentifier(parameter.Name)}";
 
 		if (typedefName is not null && InputPointerTypedefs.Contains(typedefName))
 			return $"{_typeMapper.Map(parameter.Type)} {EscapeIdentifier(parameter.Name)}";

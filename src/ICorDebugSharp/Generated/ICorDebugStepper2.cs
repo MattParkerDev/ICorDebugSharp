@@ -15,6 +15,7 @@ namespace ICorDebugSharp;
 /// </remarks>
 [GeneratedComInterface]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<ICorDebugStepper2>))]
 [Guid("C5B6E9C3-E7D1-4A8E-873B-7F047F0706F7")]
 public partial interface ICorDebugStepper2
 {

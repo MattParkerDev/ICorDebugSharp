@@ -8,11 +8,12 @@ namespace ICorDebugSharp;
 
 [GeneratedComInterface]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<ICLRDebugging>))]
 [Guid("D28F3C5A-9634-4206-A509-477552EEFB10")]
 public partial interface ICLRDebugging
 {
 	[PreserveSig]
-	int TryOpenVirtualProcess(ulong moduleBaseAddress, nint pDataTarget, ICLRDebuggingLibraryProvider pLibraryProvider, ref CLR_DEBUGGING_VERSION pMaxDebuggerSupportedVersion, ref Guid riidProcess, [MarshalUsing(typeof(UniqueComInterfaceMarshaller<object>))] out object? ppProcess, ref CLR_DEBUGGING_VERSION pVersion, out CLR_DEBUGGING_PROCESS_FLAGS pdwFlags);
+	int TryOpenVirtualProcess(ulong moduleBaseAddress, nint pDataTarget, ICLRDebuggingLibraryProvider pLibraryProvider, ref CLR_DEBUGGING_VERSION pMaxDebuggerSupportedVersion, ref Guid riidProcess, [MarshalUsing(typeof(CachingComInterfaceMarshaller<object>))] out object? ppProcess, ref CLR_DEBUGGING_VERSION pVersion, out CLR_DEBUGGING_PROCESS_FLAGS pdwFlags);
 
 	[PreserveSig]
 	int TryCanUnloadNow(nint hModule);

@@ -8,11 +8,12 @@ namespace ICorDebugSharp;
 
 [GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<ICLRMetaHost>))]
 [Guid("D332DB9E-B9B3-4125-8207-A14884F53216")]
 public partial interface ICLRMetaHost
 {
 	[PreserveSig]
-	int TryGetRuntime(string pwzVersion, ref Guid riid, [MarshalUsing(typeof(UniqueComInterfaceMarshaller<object>))] out object? ppRuntime);
+	int TryGetRuntime(string pwzVersion, ref Guid riid, [MarshalUsing(typeof(CachingComInterfaceMarshaller<object>))] out object? ppRuntime);
 
 	[PreserveSig]
 	int TryGetVersionFromFile(string pwzFilePath, [MarshalUsing(CountElementName = nameof(pcchBuffer))][Out] string[] pwzBuffer, ref uint pcchBuffer);
@@ -27,7 +28,7 @@ public partial interface ICLRMetaHost
 	int TryRequestRuntimeLoadedNotification(nint pCallbackFunction);
 
 	[PreserveSig]
-	int TryQueryLegacyV2RuntimeBinding(ref Guid riid, [MarshalUsing(typeof(UniqueComInterfaceMarshaller<object>))] out object? ppUnk);
+	int TryQueryLegacyV2RuntimeBinding(ref Guid riid, [MarshalUsing(typeof(CachingComInterfaceMarshaller<object>))] out object? ppUnk);
 
 	[PreserveSig]
 	int TryExitProcess(int iExitCode);

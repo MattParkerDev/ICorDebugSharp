@@ -8,6 +8,7 @@ namespace ICorDebugSharp;
 
 [GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<ICLRDebuggingLibraryProvider>))]
 [Guid("3151C08D-4D09-4F9B-8838-2880BF18FE51")]
 public partial interface ICLRDebuggingLibraryProvider
 {

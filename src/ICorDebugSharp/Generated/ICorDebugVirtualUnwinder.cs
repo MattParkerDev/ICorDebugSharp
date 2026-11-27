@@ -16,6 +16,7 @@ namespace ICorDebugSharp;
 /// </remarks>
 [GeneratedComInterface]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<ICorDebugVirtualUnwinder>))]
 [Guid("F69126B7-C787-4F6B-AE96-A569786FC670")]
 public partial interface ICorDebugVirtualUnwinder
 {

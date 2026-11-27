@@ -15,6 +15,7 @@ namespace ICorDebugSharp;
 /// </remarks>
 [GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<ICorDebugRemoteTarget>))]
 [Guid("C3ED8383-5A49-4CF5-B4B7-01864D9E582D")]
 public partial interface ICorDebugRemoteTarget
 {

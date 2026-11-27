@@ -8,6 +8,7 @@ namespace ICorDebugSharp;
 
 [GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<ICLRRuntimeInfo>))]
 [Guid("BD39D1D2-BA2F-486A-89B0-B4B0CB466891")]
 public partial interface ICLRRuntimeInfo
 {
@@ -30,7 +31,7 @@ public partial interface ICLRRuntimeInfo
 	int TryGetProcAddress([MarshalAs(UnmanagedType.LPStr)] string pszProcName, out nint ppProc);
 
 	[PreserveSig]
-	int TryGetInterface(ref Guid rclsid, ref Guid riid, [MarshalUsing(typeof(UniqueComInterfaceMarshaller<object>))] out object? ppUnk);
+	int TryGetInterface(ref Guid rclsid, ref Guid riid, [MarshalUsing(typeof(CachingComInterfaceMarshaller<object>))] out object? ppUnk);
 
 	[PreserveSig]
 	int TryIsLoadable([MarshalAs(UnmanagedType.Bool)] out bool pbLoadable);

@@ -17,6 +17,7 @@ namespace ICorDebugSharp;
 /// </remarks>
 [GeneratedComInterface]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<ICorDebugHeapSegmentEnum>))]
 [Guid("A2FA0F8E-D045-11DF-AC8E-CE2ADFD72085")]
 public partial interface ICorDebugHeapSegmentEnum : ICorDebugEnum
 {

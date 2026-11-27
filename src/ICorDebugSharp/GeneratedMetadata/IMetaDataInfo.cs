@@ -16,6 +16,7 @@ namespace ICorDebugSharp;
 /// </remarks>
 [GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<IMetaDataInfo>))]
 [Guid("7998EA64-7F95-48B8-86FC-17CAF48BF5CB")]
 public unsafe partial interface IMetaDataInfo
 {

@@ -15,6 +15,7 @@ namespace ICorDebugSharp;
 /// </remarks>
 [GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<ICorDebugModule>))]
 [Guid("DBA2D8C1-E5C5-4069-8C13-10A7C6ABF43D")]
 public partial interface ICorDebugModule
 {
@@ -176,7 +177,7 @@ public partial interface ICorDebugModule
 	/// <para>Documentation adapted from <see href="https://learn.microsoft.com/dotnet/core/unmanaged-api/debugging/icordebug/icordebugmodule-getmetadatainterface-method">Microsoft Learn</see>.</para>
 	/// </remarks>
 	[PreserveSig]
-	int TryGetMetaDataInterface(ref Guid riid, [MarshalUsing(typeof(UniqueComInterfaceMarshaller<object>))] out object? ppObj);
+	int TryGetMetaDataInterface(ref Guid riid, [MarshalUsing(typeof(CachingComInterfaceMarshaller<object>))] out object? ppObj);
 
 	/// <summary>
 	/// <para>Gets the token for the table entry for this module.</para>

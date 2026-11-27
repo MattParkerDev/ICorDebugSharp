@@ -16,6 +16,7 @@ namespace ICorDebugSharp;
 /// </remarks>
 [GeneratedComInterface]
 [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[NativeMarshalling(typeof(CachingComInterfaceMarshaller<ICorDebugILFrame>))]
 [Guid("03E26311-4F76-11D3-88C6-006097945418")]
 public partial interface ICorDebugILFrame : ICorDebugFrame
 {

@@ -42,7 +42,7 @@ internal static class CorDebugGuidToTypeMappingMarshaller
 		return new Native
 		{
 			iid = managed.iid,
-			pType = (nint)ComInterfaceMarshaller<ICorDebugType>.ConvertToUnmanaged(managed.pType)
+			pType = (nint)CachingComInterfaceMarshaller<ICorDebugType>.ConvertToUnmanaged(managed.pType)
 		};
 	}
 
@@ -51,12 +51,12 @@ internal static class CorDebugGuidToTypeMappingMarshaller
 		return new CorDebugGuidToTypeMapping
 		{
 			iid = unmanaged.iid,
-			pType = ComInterfaceMarshaller<ICorDebugType>.ConvertToManaged((void*)unmanaged.pType) ?? throw new InvalidOperationException("Native CorDebugGuidToTypeMapping.pType was null.")
+			pType = CachingComInterfaceMarshaller<ICorDebugType>.ConvertToManaged((void*)unmanaged.pType) ?? throw new InvalidOperationException("Native CorDebugGuidToTypeMapping.pType was null.")
 		};
 	}
 
 	public static unsafe void Free(in Native unmanaged)
 	{
-		ComInterfaceMarshaller<ICorDebugType>.Free((void*)unmanaged.pType);
+		CachingComInterfaceMarshaller<ICorDebugType>.Free((void*)unmanaged.pType);
 	}
 }
