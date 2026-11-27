@@ -117,6 +117,7 @@ internal sealed class ComInterfaceGenerator(ComInterfaceGeneratorConfiguration c
 			.AppendLine()
 			.AppendLine("[GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]")
 			.AppendLine("[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]")
+			.Append("[NativeMarshalling(typeof(CachingComInterfaceMarshaller<").Append(record.Name).AppendLine(">))]")
 			.Append("[Guid(\"").Append(guid.ToString("D").ToUpperInvariant()).AppendLine("\")]")
 			.Append("public unsafe partial interface ").Append(record.Name).Append(inheritance).AppendLine()
 			.AppendLine("{");

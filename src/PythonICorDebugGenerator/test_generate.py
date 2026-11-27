@@ -277,7 +277,7 @@ class CSharpGeneratorTests(unittest.TestCase):
         source = self.generate("ICorDebugModule")
 
         marshalling = (
-            "[MarshalUsing(typeof(UniqueComInterfaceMarshaller<object>))] "
+            "[MarshalUsing(typeof(CachingComInterfaceMarshaller<object>))] "
             "out object?"
         )
         self.assertIn(
@@ -303,7 +303,7 @@ class CSharpGeneratorTests(unittest.TestCase):
 
         self.assertIn(
             "int TryGetInterface(ref Guid riid, "
-            "[MarshalUsing(typeof(UniqueComInterfaceMarshaller<object>))] out object? value);",
+            "[MarshalUsing(typeof(CachingComInterfaceMarshaller<object>))] out object? value);",
             source,
         )
 
@@ -472,9 +472,9 @@ class CSharpGeneratorTests(unittest.TestCase):
         )
         self.assertIn("public IFoo value;", source)
         self.assertIn("public nint value;", source)
-        self.assertIn("ComInterfaceMarshaller<IFoo>.ConvertToUnmanaged", source)
-        self.assertIn("ComInterfaceMarshaller<IFoo>.ConvertToManaged", source)
-        self.assertIn("ComInterfaceMarshaller<IFoo>.Free", source)
+        self.assertIn("CachingComInterfaceMarshaller<IFoo>.ConvertToUnmanaged", source)
+        self.assertIn("CachingComInterfaceMarshaller<IFoo>.ConvertToManaged", source)
+        self.assertIn("CachingComInterfaceMarshaller<IFoo>.Free", source)
 
     def test_generates_managed_callback_event_dispatcher(self) -> None:
         source = dict(CSharpGenerator(parse_string(CALLBACK_IDL)).generate_managed_callback())["CorDebugManagedCallback"]

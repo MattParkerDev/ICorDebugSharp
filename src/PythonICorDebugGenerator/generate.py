@@ -316,6 +316,7 @@ class CSharpGenerator:
             f"namespace {self.namespace};\n\n"
             f"{generated_com_interface}\n"
             "[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]\n"
+            f"[NativeMarshalling(typeof(CachingComInterfaceMarshaller<{self.escape_identifier(interface.name)}>))]\n"
             f"[Guid(\"{guid}\")]\n"
             f"public partial interface {self.escape_identifier(interface.name)}{parent}\n"
             "{"
@@ -607,7 +608,7 @@ class CSharpGenerator:
             for field in fields
         )
         free_statements = "\n".join(
-            f"        ComInterfaceMarshaller<{self.map_type(field.type_spec)}>.Free("
+            f"        CachingComInterfaceMarshaller<{self.map_type(field.type_spec)}>.Free("
             f"(void*)unmanaged.{self.escape_identifier(field.name)});"
             for field in fields
             if self.is_interface_pointer(field)
@@ -673,7 +674,7 @@ class CSharpGenerator:
             return f"managed.{name}"
         interface_type = self.map_type(field.type_spec)
         return (
-            f"(nint)ComInterfaceMarshaller<{interface_type}>."
+            f"(nint)CachingComInterfaceMarshaller<{interface_type}>."
             f"ConvertToUnmanaged(managed.{name})"
         )
 
@@ -683,7 +684,7 @@ class CSharpGenerator:
             return f"unmanaged.{name}"
         interface_type = self.map_type(field.type_spec)
         conversion = (
-            f"ComInterfaceMarshaller<{interface_type}>."
+            f"CachingComInterfaceMarshaller<{interface_type}>."
             f"ConvertToManaged((void*)unmanaged.{name})"
         )
         if (struct.name, field.name) == ("COR_GC_REFERENCE", "Domain"):
@@ -819,7 +820,7 @@ class CSharpGenerator:
             csharp_type = "bool"
 
         if iid_selector:
-            attributes.append("MarshalUsing(typeof(UniqueComInterfaceMarshaller<object>))")
+            attributes.append("MarshalUsing(typeof(CachingComInterfaceMarshaller<object>))")
             modifier = "out "
             csharp_type = "object?"
         elif is_array:
